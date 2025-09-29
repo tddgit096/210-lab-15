@@ -12,9 +12,6 @@ class Movie{
     string title;
     
     public:
-    //constructors
-    Movie();
-    Movie(string sw,int y,string t){setSWriter(sw);setYear(y);setTitle(t);}// this constructors is not used as of yet.
     //setters
     void setSWriter(string sw){swriter = sw;};
     void setYear(int y){year=y;};
@@ -27,30 +24,30 @@ class Movie{
     void print(){
         cout<<"Movie: "<< title<<endl;
         cout<<"Year Released: "<<year<<endl;
-        cout<<"Screenwriter"<<endl<<endl;
+        cout<<"Screenwriter: "<<swriter<<endl<<endl;
     }
 };
 
 int main(){
-    vector <Movie> *movies; //vector containing Movie objs
+    vector <Movie> movies; //vector containing Movie objs
     string line;
     ifstream myfile;
     myfile.open("data.txt");
     if (myfile.is_open()) {
         while (!myfile.eof()) {
-            Movie *M= new Movie());
+            Movie M;
             getline(myfile,line);
-            M->setTitle(line);
+            M.setTitle(line);
             getline(myfile,line);
-            M->setYear(stoi(line));
+            M.setYear(stoi(line));
             getline(myfile,line);
-            M->setSWriter(line);
+            M.setSWriter(line);
             movies.push_back(M);
         }
         myfile.close();
 	}
-    for(Movie *M: movies.begin()){
-        M->print();
+    for(Movie M: movies){
+        M.print();
     }
     return 0;
 }
