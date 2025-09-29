@@ -1,6 +1,8 @@
 //COMSC 210 | Lab 14| Toma Dimov
 #include <iostream>
 #include <iomanip>
+#include <fstream>
+#include <vector>
 using namespace std;
 
 class Movie{
@@ -11,7 +13,8 @@ class Movie{
     
     public:
     //constructors
-    Movie(string sw,int y,string t){setSWriter(sw);setYear(y);setTitle(t);}
+    Movie();
+    Movie(string sw,int y,string t){setSWriter(sw);setYear(y);setTitle(t);}// this constructors is not used as of yet.
     //setters
     void setSWriter(string sw){swriter = sw;};
     void setYear(int y){year=y;};
@@ -29,6 +32,16 @@ class Movie{
 };
 
 int main(){
-
+    vector <Movie> movies; //vector containing Movie objs
+    string line;
+    ifstream myfile;
+    myfile.open("data.txt");
+    if (myfile.is_open()) {
+        while (!myfile.eof()) {
+            Movie M;
+            myfile >> M.setTitle()  >> ;
+        }
+        myfile.close();
+		}
     return 0;
 }
