@@ -27,21 +27,30 @@ class Movie{
     void print(){
         cout<<"Movie: "<< title<<endl;
         cout<<"Year Released: "<<year<<endl;
-        cout<<"Screenwriter"<<endl;
+        cout<<"Screenwriter"<<endl<<endl;
     }
 };
 
 int main(){
-    vector <Movie> movies; //vector containing Movie objs
+    vector <Movie> *movies; //vector containing Movie objs
     string line;
     ifstream myfile;
     myfile.open("data.txt");
     if (myfile.is_open()) {
         while (!myfile.eof()) {
-            Movie M;
-            myfile >> M.setTitle()  >> ;
+            Movie *M= new Movie());
+            getline(myfile,line);
+            M->setTitle(line);
+            getline(myfile,line);
+            M->setYear(stoi(line));
+            getline(myfile,line);
+            M->setSWriter(line);
+            movies.push_back(M);
         }
         myfile.close();
-		}
+	}
+    for(Movie *M: movies.begin()){
+        M->print();
+    }
     return 0;
 }
